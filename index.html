@@ -193,7 +193,7 @@ footer{background:#000;color:#fff;padding:90px 0 0;margin-top:120px;overflow:hid
 .fgrid a{display:block;font-size:14.5px;color:rgba(255,255,255,.85);margin-bottom:8px}
 .fgrid .lead{font-family:var(--serif);font-size:26px;line-height:1.2;margin-bottom:24px;max-width:340px}
 .fbar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:60px;padding-top:24px;font-size:12.5px;color:rgba(255,255,255,.5)}
-.wordmark{font-family:var(--serif);font-weight:600;font-size:min(13.4vw,172px);line-height:.85;letter-spacing:-.03em;text-align:center;margin-top:50px;white-space:nowrap;background:linear-gradient(180deg,#fff 10%,#5a5a5a 95%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(12%)}
+.wordmark{font-family:var(--serif);font-weight:600;font-size:min(13vw,160px);line-height:.95;letter-spacing:-.03em;text-align:center;margin-top:50px;white-space:nowrap;display:block;width:100%;padding:0 .04em .06em;background:linear-gradient(180deg,#fff 10%,#5a5a5a 95%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:none;padding-bottom:.12em}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -458,6 +458,10 @@ const rimgs=[...document.querySelectorAll("#rooms img")],sw=[...document.querySe
 const showRoom=i=>{ri=i;rimgs.forEach((im,k)=>im.classList.toggle("on",k===i));sw.forEach((b,k)=>b.classList.toggle("on",k===i))};
 sw.forEach((b,k)=>b.addEventListener("click",()=>{clearInterval(rtimer);showRoom(k)}));
 if(!reduce)rtimer=setInterval(()=>showRoom((ri+1)%rimgs.length),2600);
+
+// footer wordmark: size it so the whole name always fits its box (no clipped letters)
+function fitWordmark(){const w=document.querySelector(".wordmark");if(!w)return;w.style.fontSize="100px";const r=document.createRange();r.selectNodeContents(w);const tw=r.getBoundingClientRect().width;const box=w.clientWidth-8;if(tw>0)w.style.fontSize=Math.min(160,Math.floor(100*box/tw))+"px";}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fitWordmark);addEventListener("resize",fitWordmark);
 </script>
 </body>
 </html>
